@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -15,6 +14,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const isLoggedIn = !!user;
+  const normalizedRole = role?.toLowerCase()?.trim();
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -37,19 +37,23 @@ export default function Navbar() {
     { name: "How It Works", to: "/#how-it-works" },
   ];
 
-  // Citizen navigation only
+  // Role-based navigation
   const roleItems = {
     citizen: [
       { name: "Dashboard", to: "/citizen/dashboard" },
       { name: "Submit Complaint", to: "/citizen/submit-complaint" },
       { name: "My Complaints", to: "/citizen/my-complaints" },
     ],
+
+    authority: [
+      { name: "Dashboard", to: "/authority" },
+      { name: "All Complaints", to: "/authority/complaints" },
+    ],
   };
 
-  const normalizedRole = role?.toLowerCase()?.trim();
   const currentRoleItems = roleItems[normalizedRole] || [];
 
-  // Navigation visibility
+  // Prevent navigation flickering during authentication loading
   const visibleNavItems = loading
     ? []
     : isLoggedIn

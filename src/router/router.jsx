@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router";
 
 import RootLayout from "../layouts/RootLayout";
@@ -12,6 +11,13 @@ import SubmitComplaint from "../pages/Home/Citizen/SubmitComplaint";
 import MyComplaints from "../pages/Home/Citizen/MyComplaints";
 
 import ProtectedRoute from "./ProtectedRoute";
+
+// Authority
+import AuthorityLayout from "../pages/Home/Authority/AuthorityLayout";
+import AuthorityDashboard from "../pages/Home/Authority/AuthorityDashboard";
+import AllComplaints from "../pages/Home/Authority/AllComplaints";
+import ComplaintDetails from "../pages/Home/Authority/ComplaintDetails";
+import UpdateComplaint from "../pages/Home/Authority/UpdateComplaint";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +52,34 @@ const router = createBrowserRouter([
           {
             path: "citizen/my-complaints",
             Component: MyComplaints,
+          },
+        ],
+      },
+
+      // ================= AUTHORITY PROTECTED ROUTES =================
+      {
+        path: "authority",
+        element: (
+          <ProtectedRoute allowedRoles={["authority"]}>
+            <AuthorityLayout />
+          </ProtectedRoute>
+        ),
+        children: [
+          {
+            index: true,
+            element: <AuthorityDashboard />,
+          },
+          {
+            path: "complaints",
+            element: <AllComplaints />,
+          },
+          {
+            path: "complaints/:id",
+            element: <ComplaintDetails />,
+          },
+          {
+            path: "complaints/:id/update",
+            element: <UpdateComplaint />,
           },
         ],
       },
