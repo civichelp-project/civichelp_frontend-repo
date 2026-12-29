@@ -53,8 +53,11 @@ export default function Navbar() {
     ],
 
     admin: [
-      { name: "Dashboard", to: "/admin" },
+      { name: "Dashboard", to: "/admin/dashboard" },
       { name: "Manage Users", to: "/admin/users" },
+      { name: "Manage Complaints", to: "/admin/complaints" },
+      { name: "Manage Categories", to: "/admin/categories" },
+      { name: "Manage Authorities", to: "/admin/authorities" },
     ],
   };
 
