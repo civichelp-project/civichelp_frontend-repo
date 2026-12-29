@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router";
 
 import RootLayout from "../layouts/RootLayout";
@@ -18,6 +19,11 @@ import AuthorityDashboard from "../pages/Home/Authority/AuthorityDashboard";
 import AllComplaints from "../pages/Home/Authority/AllComplaints";
 import ComplaintDetails from "../pages/Home/Authority/ComplaintDetails";
 import UpdateComplaint from "../pages/Home/Authority/UpdateComplaint";
+
+// Admin
+import AdminLayout from "../pages/Home/Admin/AdminLayout";
+import AdminDashboard from "../pages/Home/Admin/AdminDashboard";
+import ManageUsers from "../pages/Home/Admin/ManageUsers";
 
 const router = createBrowserRouter([
   {
@@ -80,6 +86,26 @@ const router = createBrowserRouter([
           {
             path: "complaints/:id/update",
             element: <UpdateComplaint />,
+          },
+        ],
+      },
+
+      // ================= ADMIN PROTECTED ROUTES =================
+      {
+        path: "admin",
+        element: (
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <AdminLayout />
+          </ProtectedRoute>
+        ),
+        children: [
+          {
+            index: true,
+            element: <AdminDashboard />,
+          },
+          {
+            path: "users",
+            element: <ManageUsers />,
           },
         ],
       },

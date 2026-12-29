@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -15,6 +16,7 @@ export default function Navbar() {
 
   const isLoggedIn = !!user;
   const normalizedRole = role?.toLowerCase()?.trim();
+  const isAdmin = normalizedRole === "admin";
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -48,6 +50,11 @@ export default function Navbar() {
     authority: [
       { name: "Dashboard", to: "/authority" },
       { name: "All Complaints", to: "/authority/complaints" },
+    ],
+
+    admin: [
+      { name: "Dashboard", to: "/admin" },
+      { name: "Manage Users", to: "/admin/users" },
     ],
   };
 
@@ -105,7 +112,9 @@ export default function Navbar() {
     return (
       <>
         {visibleNavItems.map((item) => {
-          const compactClass = "px-5 py-2.5";
+          const compactClass = isAdmin && !mobile
+            ? "px-3 py-2 text-[12px]"
+            : "px-5 py-2.5";
 
           return item.end ? (
             <NavLink
@@ -186,7 +195,13 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden min-h-[42px] items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1.5 md:flex">
+        <div
+          className={`hidden min-h-[42px] items-center rounded-full border border-slate-200/80 bg-slate-50/80 md:flex ${
+            isAdmin
+              ? "gap-0 p-1"
+              : "gap-1 p-1.5"
+          }`}
+        >
           <NavigationLinks />
         </div>
 
