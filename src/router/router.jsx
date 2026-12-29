@@ -24,6 +24,9 @@ import UpdateComplaint from "../pages/Home/Authority/UpdateComplaint";
 import AdminLayout from "../pages/Home/Admin/AdminLayout";
 import AdminDashboard from "../pages/Home/Admin/AdminDashboard";
 import ManageUsers from "../pages/Home/Admin/ManageUsers";
+import ManageComplaints from "../pages/Home/Admin/ManageComplaints";
+import ManageCategories from "../pages/Home/Admin/ManageCategories";
+import ManageAuthorities from "../pages/Home/Admin/ManageAuthorities";
 
 const router = createBrowserRouter([
   {
@@ -100,13 +103,26 @@ const router = createBrowserRouter([
         ),
         children: [
           {
-            index: true,
+            path: "dashboard",
             element: <AdminDashboard />,
           },
           {
             path: "users",
             element: <ManageUsers />,
           },
+          {
+            path: "complaints",
+            element: <ManageComplaints />,
+          },
+          {
+            path: "categories",
+            element: <ManageCategories />,
+          },
+          {
+            path: "authorities",
+            element: <ManageAuthorities />,
+          },
+          
         ],
       },
     ],
